@@ -12,17 +12,12 @@ export function SignInPage() {
     >
       {/* EY Logo */}
       <div className="flex flex-col items-center mb-8">
-        <div className="flex items-center gap-2 mb-3">
-          <svg width="48" height="48" viewBox="0 0 40 40">
-            <polygon points="20,4 36,36 4,36" fill="#FFE600" />
-          </svg>
-          <span
-            className="text-white"
-            style={{ fontSize: "36px", fontWeight: 700 }}
-          >
-            EY
-          </span>
-        </div>
+        <img
+          src="/EY.png"
+          alt="EY"
+          className="h-16 w-auto mb-3"
+          style={{ objectFit: "contain" }}
+        />
         <p className="text-[#999999]" style={{ fontSize: "14px" }}>
           Workforce Planner — Digital Engineering
         </p>
@@ -47,7 +42,11 @@ export function SignInPage() {
             headerSubtitle: "text-[#999999]",
             formButtonPrimary:
               "bg-[#FFE600] text-[#1A1A1A] hover:bg-[#E6CF00] font-semibold",
-            footerAction: "text-[#999999]",
+            // White label text on OAuth social buttons (e.g. "Continue with Google")
+            socialButtonsBlockButtonText: "!text-white",
+            // Hide the "Don't have an account? Sign up" footer — registration
+            // is managed by admins; new users must wait for manager approval.
+            footerAction: "!hidden",
           },
         }}
       />

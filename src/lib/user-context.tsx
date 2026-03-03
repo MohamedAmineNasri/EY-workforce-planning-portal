@@ -20,6 +20,7 @@ export interface DBUser {
   name: string;
   email: string;
   role: "ENGINEER" | "MANAGER" | "PARTNER";
+  verified: boolean;
   missionId: string | null;
   mission: Mission | null;
   createdAt: string;

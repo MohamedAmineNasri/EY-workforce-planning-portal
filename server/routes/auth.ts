@@ -28,11 +28,13 @@ router.post("/sync", async (req, res) => {
       [clerkUser.firstName, clerkUser.lastName].filter(Boolean).join(" ") ||
       email.split("@")[0];
 
-    // Upsert the user record
+    // Upsert the user record.
+    // - On create: verified=false — the user must wait for manager approval.
+    // - On update: do NOT touch 'verified' so managers cannot accidentally revoke access.
     const user = await prisma.user.upsert({
       where: { clerkId: userId },
       update: { name, email },
-      create: { clerkId: userId, name, email },
+      create: { clerkId: userId, name, email, verified: false },
       include: { mission: true },
     });
 

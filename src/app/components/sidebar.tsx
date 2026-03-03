@@ -76,19 +76,17 @@ export function Sidebar({
         <X size={18} />
       </button>
       {/* Logo */}
-      <div className="px-5 py-5 flex items-center gap-3">
-        <div className="flex items-center gap-2">
-          {/* <img src="/ey-logo.png" alt="EY" width={32} height={32} style={{ objectFit: "contain" }} /> */}
-          <span
-            className="text-white"
-            style={{ fontSize: "24px", fontWeight: 700 }}
-          >
-            EY
-          </span>
-        </div>
-      </div>
-      <div className="px-5 -mt-2 mb-6">
-        <span className="text-[#999999]" style={{ fontSize: "12px" }}>
+      <div className="py-6 flex flex-col items-center justify-center border-b border-[#2A3340] mb-2">
+        <img
+          src="/EY.png"
+          alt="EY"
+          className="h-10 w-auto"
+          style={{ objectFit: "contain" }}
+        />
+        <span
+          className="text-white mt-1"
+          style={{ fontSize: "11px", letterSpacing: "0.08em" }}
+        >
           Workforce Planner
         </span>
       </div>

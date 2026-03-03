@@ -14,6 +14,7 @@ model User {
   name      String
   email     String    @unique
   role      Role      @default(ENGINEER)
+  verified  Boolean   @default(true)   // true = granted access; false = awaiting manager approval
   missionId String?
   mission   Mission?  @relation(fields: [missionId], references: [id])
   plannings Planning[]

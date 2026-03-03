@@ -72,6 +72,7 @@ export interface UserRecord {
   name: string;
   email: string;
   role: "ENGINEER" | "MANAGER" | "PARTNER";
+  verified: boolean;
   missionId: string | null;
   mission: MissionRecord | null;
 }

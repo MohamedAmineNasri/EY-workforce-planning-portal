@@ -40,12 +40,13 @@ router.patch("/me", requireAuth(), async (req, res) => {
   }
 });
 
-/** PATCH /api/users/:id — update role or mission (Manager only) */
+/** PATCH /api/users/:id — update role, mission, or verified status (Manager only) */
 router.patch("/:id", requireRole("MANAGER"), async (req, res) => {
   const { id } = req.params;
-  const { role, missionId } = req.body as {
+  const { role, missionId, verified } = req.body as {
     role?: string;
     missionId?: string | null;
+    verified?: boolean;
   };
 
   try {
@@ -54,6 +55,7 @@ router.patch("/:id", requireRole("MANAGER"), async (req, res) => {
       data: {
         ...(role ? { role: role as "ENGINEER" | "MANAGER" | "PARTNER" } : {}),
         ...(missionId !== undefined ? { missionId } : {}),
+        ...(verified !== undefined ? { verified } : {}),
       },
       include: { mission: true },
     });
