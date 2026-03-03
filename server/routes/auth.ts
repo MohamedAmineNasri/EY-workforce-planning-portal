@@ -39,7 +39,9 @@ router.post("/sync", async (req, res) => {
     res.json(user);
   } catch (err) {
     console.error("[auth/sync]", err);
-    res.status(500).json({ message: "Internal server error" });
+    const message =
+      err instanceof Error ? err.message : "Internal server error";
+    res.status(500).json({ message });
   }
 });
 
